@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A quiet place to read local Markdown files.">
+  <title>Folio</title>
+  <link rel="stylesheet" href="assets/fonts/stix-two-text.css">
+  <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="github.css">
+  <script defer src="vendor/marked.umd.js"></script>
+  <script defer src="vendor/highlight.common.min.js"></script>
+  <script defer src="markdown.js"></script>
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#reader">Skip to document</a>
+
+  <button class="reader-options" type="button" popovertarget="reading-settings"
+          aria-haspopup="dialog" aria-label="Reader options" title="Open file and reading settings">
+    <span aria-hidden="true">⋯</span>
+  </button>
+
+  <div id="reading-settings" class="settings" popover="auto" role="dialog" aria-label="Reader options">
+    <button class="open-file" id="open-file" type="button" autofocus
+            title="Open a Markdown file, or drop one onto the page"
+            aria-keyshortcuts="Control+O Meta+O">
+      <span class="folder-icon" aria-hidden="true"></span>
+      Open file
+      <kbd id="open-shortcut" aria-hidden="true">Ctrl O</kbd>
+    </button>
+    <div class="size-setting" role="group" aria-labelledby="size-label">
+      <span id="size-label">Text size</span>
+      <div class="stepper">
+        <button type="button" id="smaller" aria-label="Decrease text size">−</button>
+        <output id="size-value" aria-live="polite">100%</output>
+        <button type="button" id="larger" aria-label="Increase text size">+</button>
+      </div>
+    </div>
+    <fieldset class="theme-setting">
+      <legend>Document theme</legend>
+      <div class="theme-options">
+        <label><input type="radio" name="documentTheme" value="folio" checked><span>Folio</span></label>
+        <label><input type="radio" name="documentTheme" value="github"><span>GitHub</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="theme-setting">
+      <legend>Page color</legend>
+      <div class="theme-options">
+        <label><input type="radio" name="theme" value="paper" checked><span><i class="swatch paper"></i>Paper</span></label>
+        <label><input type="radio" name="theme" value="night"><span><i class="swatch night"></i>Night</span></label>
+        <label><input type="radio" name="theme" value="auto"><span><i class="swatch auto"></i>Auto</span></label>
+      </div>
+    </fieldset>
+  </div>
+
+  <main class="reader" id="reader" tabindex="-1">
+    <div class="document-meta">
+      <span class="file-label">
+        <span class="page-icon" aria-hidden="true"></span>
+        <bdi id="file-name">field-notes.md</bdi>
+      </span>
+      <span class="meta-rule" aria-hidden="true"></span>
+      <span id="read-time"></span>
+    </div>
+    <article class="prose" id="document-content" aria-label="Document"></article>
+    <noscript>Enable JavaScript to open a Markdown file.</noscript>
+  </main>
+
+  <input id="file-picker" type="file" accept=".md,.markdown,.mdown,.mkd,.mkdn,.mdwn,.mdtxt,.mdtext,.txt,text/markdown,text/plain" hidden>
+  <div class="drop-overlay" id="drop-overlay" aria-hidden="true" hidden>
+    <div class="drop-message">
+      <span class="page-icon" aria-hidden="true"></span>
+      <span>Drop to read</span>
+    </div>
+  </div>
+  <div class="notice" id="notice" role="status" aria-live="polite"></div>
+  <div class="visually-hidden" id="announcement" role="status"></div>
+
+  <!-- Original field-note illustration: assets/north-shore.webp, built-in ImageGen.
+       Generation prompt:
+       Use case: illustration-story. For a woodland field journal, create a very wide, low panoramic
+       pen-and-ink engraving of a still mountain lake in the northern woods at first light. Long,
+       detailed view across the water to layered, gently sloped forested ridges and a mist-filled
+       valley. On the left foreground a small irregular cluster of tall, beautifully observed
+       conifers anchors a rocky peninsula, fine spindly grasses and small stones along the near
+       shore. Distant tree line sweeps across the middle and right. Quiet lake reflections in
+       delicate broken horizontal ink strokes. Historically convincing naturalist's copperplate
+       etching, tiny varied hand-cut hatch marks, meticulous naturalistic detail, near-black
+       spruce-green ink on pure white paper, gentle atmosphere and good legibility at book scale.
+       A self-contained vignette: irregular tapering scenic edges, the marks feather organically
+       into completely blank white paper on all four sides, open white sky and areas of unmarked
+       water. No rectangular picture border, no continuous horizon to the paper edges, no text, no
+       labels, no plate number, no graphic symbols, no watermark, no shadow or visible page surface.
+       Compose for a 3:1 panoramic illustration, artwork filling nearly the entire width with a
+       small white margin. Medium-rich ink density with an airy, quiet center. Output a wide
+       landscape image, ideally 2400 by 800 pixels.
+  -->
+  <script id="starting-document" type="text/markdown">
+# A study in *stillness*
+
+*A morning at the lake, before the wind finds the water.*
+
+![A pen-and-ink view across a quiet lake, with white pines in the foreground and mist along the far ridge.](assets/north-shore.webp "White pines along the north shore.")
+
+## At the water’s edge
+
+I took the narrow path down to the lake a little after six. The pine needles were damp enough to keep my steps quiet. Through the last stand of spruce I could see a strip of pale water, level with the lowest branches.
+
+There is a flat stone here, just wide enough for a person and a notebook. I brushed a little grit from its surface and sat down. Across the inlet, the reflection of a birch trunk made a single white stitch in the dark water.
+
+> A breeze begins halfway across the lake. From the shore you can see exactly where it starts.
+
+For a few minutes the ripple held its place. Then it came towards me, widening as it crossed the inlet, until the water tapped the underside of the stone.
+
+## In the margins
+
+Three things I drew while the page was open.
+
+- A pine cone, still closed, with a bead of pitch on the tip of every scale.
+- The bent reed beside my boot. Its reflection finished the loop that the stem had begun.
+- A small untidy ring where a fish rose. By the time I put pencil to paper, I was drawing it from memory.
+
+The reed took longest. Each time I looked up, it had settled at a slightly different angle. In the end I left all three lines.
+
+## The walk back
+
+Sunlight had reached the path by the time I stood up. A spider had drawn a thread between two firs at shoulder height. On the way down I must have walked beneath it. Now, with the sun behind it, the whole length shone.
+
+At home a single pine needle fell from the spine of my notebook. I slipped it back between the pages, next to the drawing of the reed.
+  </script>
+</body>
+</html>
